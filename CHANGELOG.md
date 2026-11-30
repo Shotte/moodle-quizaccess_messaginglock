@@ -4,7 +4,11 @@ All notable changes to this plugin are documented in this file. Versions follow
 [Semantic Versioning](https://semver.org/). The Moodle version number (`$plugin->version`) is
 given in brackets.
 
-## [1.0.3] (2026112200)
+## [1.0.3] - 2026-11-22 (2026112200)
+
+First version published in the
+[Moodle Marketplace](https://marketplace.moodle.com/plugins/quizaccess_messaginglock), after passing
+its review.
 
 ### Fixed
 

@@ -1,5 +1,7 @@
 # Quiz Messaging Lock
 
+<img src="assets/marketplace/quiz-messaging-lock-icon.png" alt="Quiz Messaging Lock icon" width="128" height="128">
+
 `quizaccess_messaginglock` is a quiz access rule for Moodle 5.0 to 5.3. It adds one setting to
 the quiz settings form:
 
@@ -10,7 +12,11 @@ their quiz attempt. The lock is enforced on the server, so it also applies in a 
 tab, in the Moodle app and through web services. It stays in place after an early submission
 and is lifted automatically once the exam time has ended for everyone who started.
 
-Current release: **1.0.2 (stable)**.
+Current release: **1.0.3 (stable)**.
+
+Status: **published** in the
+[Moodle Marketplace](https://marketplace.moodle.com/plugins/quizaccess_messaginglock). Version 1.0.3
+passed the Moodle Marketplace review.
 
 ## Features
 
@@ -40,7 +46,9 @@ See [docs/compatibility.md](docs/compatibility.md) for the tested combinations.
 
 ## Installation
 
-Install the release ZIP through *Site administration > Plugins > Install plugins*. The plugin
+Install the plugin from the
+[Moodle Marketplace](https://marketplace.moodle.com/plugins/quizaccess_messaginglock), or install the
+release ZIP through *Site administration > Plugins > Install plugins*. The plugin
 is installed into `mod/quiz/accessrule/messaginglock`.
 
 See [docs/installation.md](docs/installation.md) for details, manual installation and upgrades.

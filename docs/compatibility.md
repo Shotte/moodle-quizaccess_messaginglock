@@ -2,7 +2,7 @@
 
 | Item | Value |
 | --- | --- |
-| Plugin version | 1.0.2 (`2026111000`), stable |
+| Plugin version | 1.0.3 (`2026112200`), stable |
 | `$plugin->requires` | `2025041400` (Moodle 5.0.0) |
 | `$plugin->supported` | `[500, 503]` (Moodle 5.0 to 5.3) |
 | Languages | English; translations through Moodle language packs (AMOS) |
@@ -12,6 +12,11 @@ Since Moodle 5.1 the Moodle code lives in the `public/` directory; the plugin de
 from `$CFG->dirroot`.
 
 ## Tested combinations
+
+Release 1.0.3 adds the licence file to the installation ZIP; the plugin code is byte-identical to
+1.0.2 apart from the version number. It passed the full release matrix (upgrade from 1.0.2 and
+PHPUnit on all 36 combinations of Moodle 5.0–5.3, PHP 8.3/8.4 and the databases below) and the
+Moodle Marketplace review.
 
 Release 1.0.2 removes the bundled translations (English only, as required for the Moodle
 Marketplace); the plugin logic is unchanged from 1.0.0.
