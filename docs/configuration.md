@@ -21,7 +21,13 @@ send Moodle messages from the start of their attempt.
   and group overrides and the grace period.
 - Everyone who started stays locked until the latest exam time of the quiz has ended. An early
   submission does not end the lock.
-- After that, the scheduled task lifts all locks of the quiz within about one minute.
+- The exam time also includes Moodle's short submission tolerance (quiz setting
+  `graceperiodmin`, 60 seconds by default), because Moodle still accepts answers that long.
+- After that, the scheduled task lifts all locks of the quiz within about one minute. With a
+  1-minute time limit, for example, a student who starts at 10:00 can send again from about 10:03.
+  This is the same whether the student submits early or the attempt is submitted automatically.
+- After the lock has ended, students reload the page; messages that were refused during the lock
+  are not sent later.
 - If the teacher disables the setting or deletes the quiz, the locks are lifted immediately.
 - Changes to the time limit, overrides or close date made during the exam are read live and take
   effect within about one minute.

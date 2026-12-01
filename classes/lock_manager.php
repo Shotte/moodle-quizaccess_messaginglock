@@ -45,6 +45,9 @@ class lock_manager {
     /** @var int Default lock period of attempts without a time limit. */
     const DEFAULT_FALLBACK_DURATION = 4 * HOURSECS;
 
+    /** @var string[] Every web service function through which users send private messages (web and app). */
+    const SEND_FUNCTIONS = ['core_message_send_instant_messages', 'core_message_send_messages_to_conversation'];
+
     /**
      * Returns the lock role, creating it or restoring its definition when necessary.
      *
@@ -120,6 +123,32 @@ class lock_manager {
             'component' => self::COMPONENT,
             'itemid' => $quizid,
         ]);
+    }
+
+    /**
+     * Quizzes whose lock currently stops this user from sending messages, in ascending order.
+     *
+     * Empty unless the user both holds a lock assignment and is denied moodle/site:sendmessage, so a
+     * user who can send (admin, unlocked student, repaired role not yet effective) never counts as
+     * locked. The capability is checked first: for the current user it comes from the cached access
+     * data, so users who can send cost no database query.
+     *
+     * @param int $userid
+     * @return int[]
+     */
+    public static function locked_quizids(int $userid): array {
+        global $DB;
+        $syscontext = \context_system::instance();
+        if (!$userid || has_capability(self::CAPABILITY, $syscontext, $userid)) {
+            return [];
+        }
+        return array_map('intval', $DB->get_fieldset_sql(
+            "SELECT DISTINCT itemid
+               FROM {role_assignments}
+              WHERE contextid = :contextid AND userid = :userid AND component = :component
+           ORDER BY itemid",
+            ['contextid' => $syscontext->id, 'userid' => $userid, 'component' => self::COMPONENT]
+        ));
     }
 
     /**

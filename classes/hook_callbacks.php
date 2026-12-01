@@ -16,6 +16,7 @@
 
 namespace quizaccess_messaginglock;
 
+use core\hook\output\before_http_headers;
 use mod_quiz\hook\attempt_state_changed;
 
 /**
@@ -26,6 +27,12 @@ use mod_quiz\hook\attempt_state_changed;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class hook_callbacks {
+    /** @var string[] Page layouts without a notice: framed, printed, redirecting or exam pages. */
+    const NO_NOTICE_LAYOUTS = ['embedded', 'frametop', 'maintenance', 'popup', 'print', 'redirect', 'secure'];
+
+    /** @var string[] Pages without a notice: answering the quiz must not be disturbed. */
+    const NO_NOTICE_PAGETYPES = ['mod-quiz-attempt', 'mod-quiz-summary'];
+
     /**
      * Locks when an attempt starts or is reopened.
      *
@@ -44,5 +51,39 @@ class hook_callbacks {
         if (lock_manager::is_enabled((int) $attempt->quiz)) {
             lock_manager::lock((int) $attempt->quiz, (int) $attempt->userid);
         }
+    }
+
+    /**
+     * Tells a locked student once per lock and session, as a standard Moodle notification, that
+     * messaging is restricted; on the full messaging page every time.
+     *
+     * Information only: the lock itself is the capability. Core renders the notification with the
+     * theme's own markup (dismissible, announced to screen readers). Users who can send cost no
+     * database query (see lock_manager::locked_quizids()).
+     *
+     * @param before_http_headers $hook
+     */
+    public static function before_http_headers(before_http_headers $hook): void {
+        global $PAGE, $SESSION, $USER;
+
+        if (
+            !isloggedin() || isguestuser()
+            || in_array($PAGE->pagelayout, self::NO_NOTICE_LAYOUTS, true)
+            || in_array($PAGE->pagetype, self::NO_NOTICE_PAGETYPES, true)
+        ) {
+            return;
+        }
+        $quizids = lock_manager::locked_quizids((int) $USER->id);
+        if ($quizids === []) {
+            unset($SESSION->quizaccess_messaginglock_notice);
+            return;
+        }
+        // Only a lock not yet announced in this session is announced; one ending among several is not.
+        $announced = $SESSION->quizaccess_messaginglock_notice ?? [];
+        $SESSION->quizaccess_messaginglock_notice = $quizids;
+        if (array_diff($quizids, $announced) === [] && $PAGE->pagetype !== 'message-index') {
+            return;
+        }
+        \core\notification::info(get_string('locknotice', 'quizaccess_messaginglock'));
     }
 }

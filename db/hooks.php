@@ -29,4 +29,8 @@ $callbacks = [
         'hook' => \mod_quiz\hook\attempt_state_changed::class,
         'callback' => [\quizaccess_messaginglock\hook_callbacks::class, 'attempt_state_changed'],
     ],
+    [
+        'hook' => \core\hook\output\before_http_headers::class,
+        'callback' => [\quizaccess_messaginglock\hook_callbacks::class, 'before_http_headers'],
+    ],
 ];

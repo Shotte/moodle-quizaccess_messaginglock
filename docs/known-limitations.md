@@ -42,10 +42,25 @@ still writing.
   not covered.
 - Site administrators cannot be locked. Moodle grants administrators every capability.
 
+## Notice and message for locked students
+
+- The notice is a standard Moodle notification, shown once per lock and session and on the full
+  messaging page. It does not appear inside the message drawer itself, because the drawer has no
+  documented extension point.
+- A page that was already open when the lock began shows the notice only after it is reloaded.
+- The Moodle app shows the readable message when sending is refused. It does not show the notice,
+  which exists on web pages only.
+- In some views the message drawer still shows the input field (for example the personal space
+  with yourself). Sending is refused there too, now with the readable message.
+
 ## Timing
 
-- Locks are lifted by a scheduled task. With cron running every minute, a lock ends about one
-  minute after the exam time. If cron does not run, locks are not lifted.
+- Locks are lifted by a scheduled task. With cron running every minute, a lock ends one to two
+  minutes after the exam time: 60 seconds of Moodle's submission tolerance (`graceperiodmin`)
+  plus up to one minute until the next task run. If cron does not run, locks are not lifted.
+- In a quiz without a time limit, an enabled close date can end the lock (see "Quizzes without a
+  time limit"). If the time limit is switched on only after students have started, their lock
+  follows the time limit from then on, because settings are read live.
 
 ## Backup and restore
 

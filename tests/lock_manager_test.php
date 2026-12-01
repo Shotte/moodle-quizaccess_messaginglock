@@ -633,6 +633,67 @@ final class lock_manager_test extends \advanced_testcase {
     }
 
     /**
+     * Package 018, GUI test E1: with a time limit the close date never extends the lock, whether it is
+     * enabled in the future or disabled (stored as 0). Early submission still releases nothing early.
+     */
+    public function test_time_limit_ignores_close_date(): void {
+        $t0 = time();
+        $cases = [
+            'close date enabled, 49 min ahead' => $t0 + 49 * MINSECS,
+            'close date disabled' => 0,
+        ];
+        foreach ($cases as $case => $timeclose) {
+            $quiz = $this->make_quiz([
+                'timeopen' => $t0 - MINSECS,
+                'timeclose' => $timeclose,
+                'timelimit' => 15 * MINSECS,
+                'overduehandling' => 'autosubmit',
+            ]);
+            $student = $this->make_student();
+            $this->submit($this->start($quiz, $student, $t0));
+
+            lock_manager::release_ended(null, $t0 + 5 * MINSECS);
+            $this->assert_locked(true, $quiz, $student);
+            // End = start + 15 min + quiz/graceperiodmin (60 s), exclusive.
+            $this->assertTrue(lock_manager::is_exam_running($quiz->id, $t0 + 15 * MINSECS + 59), $case);
+            lock_manager::release_ended(null, $t0 + 16 * MINSECS);
+            $this->assert_locked(false, $quiz, $student);
+        }
+    }
+
+    /**
+     * Package 018, GUI test E1b: an attempt left open until the time limit is submitted by core's
+     * overdue task ("automatic submission"); the lock lasts until start + limit + graceperiodmin and
+     * the scheduled release task then lifts it. The automatic submission itself never re-locks.
+     */
+    public function test_automatic_submission_releases_after_time_limit(): void {
+        global $DB;
+        $t0 = time() - 10 * MINSECS;
+        $quiz = $this->make_quiz(['timelimit' => 5 * MINSECS, 'overduehandling' => 'autosubmit']);
+        $student = $this->make_student();
+        $attempt = $this->start($quiz, $student, $t0);
+        $this->assert_locked(true, $quiz, $student);
+
+        // Core's overdue task, as cron runs it: process attempts whose time ran out.
+        $now = time();
+        (new \mod_quiz\task\update_overdue_attempts())->update_all_overdue_attempts(
+            $now,
+            $now - (int) get_config('quiz', 'graceperiodmin')
+        );
+        $state = $DB->get_field('quiz_attempts', 'state', ['id' => $attempt->id]);
+        $this->assertContains($state, ['submitted', 'finished'], 'attempt submitted automatically');
+        $this->assert_locked(true, $quiz, $student);
+
+        $this->assertTrue(lock_manager::is_exam_running($quiz->id, $t0 + 5 * MINSECS + 59));
+        $this->assertFalse(lock_manager::is_exam_running($quiz->id, $t0 + 5 * MINSECS + 60));
+
+        // Now is 10 minutes after the start: the scheduled task releases the lock.
+        (new task\release_locks())->execute();
+        $this->expectOutputRegex('/Released messaging locks of 1 quiz/');
+        $this->assert_locked(false, $quiz, $student);
+    }
+
+    /**
      * Audit F2: prevent_access only locks the user who is inside a lock period, nobody else.
      */
     public function test_prevent_access_does_not_lock_outside_the_period(): void {

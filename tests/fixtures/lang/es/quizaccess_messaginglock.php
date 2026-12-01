@@ -27,6 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['fallbackduration'] = 'Periodo de bloqueo sin límite de tiempo';
 $string['fallbackduration_desc'] = 'Periodo de bloqueo de un intento en un cuestionario sin límite de tiempo, contado desde el inicio del intento. Una fecha de cierre anterior lo acorta. Mientras el intento siga abierto, el bloqueo se mantiene hasta la fecha de cierre.';
 $string['lockfailed'] = 'No se ha podido bloquear la mensajería de Moodle para su intento, por lo que en este momento no puede realizar el cuestionario. Póngase en contacto con su profesor.';
+$string['locknotice'] = 'La mensajería está restringida durante su examen. No puede enviar mensajes de Moodle hasta que finalice el bloqueo de mensajería.';
 $string['messaginglockenabled'] = 'Bloquear la mensajería de Moodle durante el examen';
 $string['messaginglockenabled_help'] = 'Si se activa, los estudiantes no pueden enviar mensajes de Moodle durante el tiempo de examen. El bloqueo se mantiene tras un envío anticipado y se levanta automáticamente cuando el tiempo de examen ha terminado para todos. Las demás funciones de Moodle no se ven afectadas.
 
@@ -38,10 +39,11 @@ En detalle:
 * Sin límite de tiempo, se aplica desde el inicio del intento un periodo de bloqueo fijado por la administración (4 horas por defecto). Una fecha de cierre anterior lo acorta; un intento que sigue abierto lo prolonga hasta la fecha de cierre. Por ello se recomienda esta opción para cuestionarios con límite de tiempo.
 * La opción se conserva al duplicar, hacer copia de seguridad y restaurar o importar el cuestionario. Los bloqueos existentes nunca se copian.';
 $string['pluginname'] = 'Regla de acceso: bloqueo de mensajería';
-$string['privacy:metadata'] = 'El plugin solo almacena configuraciones de cuestionarios. Los bloqueos de mensajería son asignaciones de roles, que gestiona el subsistema de roles.';
+$string['privacy:metadata'] = 'El plugin solo almacena configuraciones de cuestionarios. Los bloqueos de mensajería son asignaciones de rol, que gestiona el subsistema de roles.';
 $string['releasefailed'] = 'Ha fallado la liberación de los bloqueos de mensajería: {$a}';
 $string['roledescription'] = 'Asignado automáticamente por el bloqueo de mensajería de cuestionarios mientras hay un examen en curso. No asignar ni editar manualmente.';
 $string['rolename'] = 'Bloqueo de mensajería de cuestionarios';
+$string['sendlocked'] = 'La mensajería está restringida temporalmente. No puede enviar mensajes de Moodle mientras el bloqueo de mensajería de su examen esté activo.';
 $string['studentinfo'] = 'Desde el inicio de su intento no puede enviar mensajes de Moodle. Esto continúa después de enviar el cuestionario, hasta que el examen haya terminado para todos.';
 $string['taskreleaselocks'] = 'Liberar los bloqueos de mensajería de cuestionarios';
 $string['taskreleaselocksdone'] = 'Se han liberado los bloqueos de mensajería de {$a} cuestionario(s).';

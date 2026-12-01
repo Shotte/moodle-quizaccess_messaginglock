@@ -25,24 +25,26 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['fallbackduration'] = 'Sperrfrist ohne Zeitbegrenzung';
-$string['fallbackduration_desc'] = 'Sperrfrist eines Versuchs in einem Test ohne Zeitbegrenzung, gerechnet ab Versuchsbeginn. Eine frühere Schließzeit verkürzt sie. Solange der Versuch noch offen ist, bleibt die Sperre bis zur Schließzeit bestehen.';
-$string['lockfailed'] = 'Die Moodle-Nachrichten konnten für Ihren Versuch nicht gesperrt werden. Deshalb können Sie den Test im Moment nicht bearbeiten. Bitte wenden Sie sich an Ihre Lehrkraft.';
-$string['messaginglockenabled'] = 'Moodle-Nachrichten während der Prüfung sperren';
-$string['messaginglockenabled_help'] = 'Wenn diese Einstellung aktiviert ist, können Prüflinge während der Prüfungszeit keine Moodle-Nachrichten senden. Die Sperre bleibt auch nach einer vorzeitigen Testabgabe bestehen und wird automatisch aufgehoben, wenn die Prüfungszeit für alle abgelaufen ist. Andere Moodle-Funktionen bleiben unverändert.
+$string['fallbackduration_desc'] = 'Sperrfrist eines Versuchs in einem Test ohne Zeitbegrenzung, gerechnet ab Versuchsbeginn. Eine frühere Testschließung verkürzt sie. Solange der Versuch noch offen ist, bleibt die Sperre bis zur Testschließung bestehen.';
+$string['lockfailed'] = 'Die Moodle-Mitteilungen konnten für Ihren Versuch nicht gesperrt werden. Deshalb können Sie den Test im Moment nicht bearbeiten. Bitte wenden Sie sich an Ihre Trainerin oder Ihren Trainer.';
+$string['locknotice'] = 'Der Mitteilungsversand ist während Ihrer Prüfung eingeschränkt. Sie können keine Moodle-Mitteilungen senden, bis die Mitteilungssperre endet.';
+$string['messaginglockenabled'] = 'Moodle-Mitteilungen während der Prüfung sperren';
+$string['messaginglockenabled_help'] = 'Wenn diese Einstellung aktiviert ist, können Teilnehmer/innen während der Prüfungszeit keine Moodle-Mitteilungen senden. Die Sperre bleibt auch nach einer vorzeitigen Testabgabe bestehen und wird automatisch aufgehoben, wenn die Prüfungszeit für alle abgelaufen ist. Andere Moodle-Funktionen bleiben unverändert.
 
 Genauer:
 
 * Die Sperre beginnt für jede Person mit dem Start ihres Versuchs. Gesperrt ist das Senden in allen Moodle-Unterhaltungen, auch in Gruppen. Empfangen bleibt möglich.
-* Prüfungszeit eines Versuchs: Versuchsbeginn plus Zeitbegrenzung (einschließlich Verlängerungen und Nachfrist). Alle Prüflinge, die begonnen haben, bleiben gesperrt, bis die späteste Prüfungszeit abgelaufen ist. Die Aufhebung erfolgt danach innerhalb von etwa einer Minute.
+* Prüfungszeit eines Versuchs: Versuchsbeginn plus Zeitbegrenzung (einschließlich Verlängerungen und Nachfrist). Alle Teilnehmer/innen, die begonnen haben, bleiben gesperrt, bis die späteste Prüfungszeit abgelaufen ist. Die Aufhebung erfolgt danach innerhalb von etwa einer Minute.
 * Wer erst beginnt, nachdem alle Prüfungszeiten abgelaufen sind, wird allein gesperrt. Bereits Fertige werden nicht erneut gesperrt.
-* Ohne Zeitbegrenzung gilt ab Versuchsbeginn eine von der Administration festgelegte Sperrfrist (standardmäßig 4 Stunden). Eine frühere Schließzeit verkürzt sie, ein noch offener Versuch verlängert sie bis zur Schließzeit. Empfohlen wird die Einstellung daher für Tests mit Zeitbegrenzung.
+* Ohne Zeitbegrenzung gilt ab Versuchsbeginn eine von der Administration festgelegte Sperrfrist (standardmäßig 4 Stunden). Eine frühere Testschließung verkürzt sie, ein noch offener Versuch verlängert sie bis zur Testschließung. Empfohlen wird die Einstellung daher für Tests mit Zeitbegrenzung.
 * Beim Duplizieren, Sichern und Wiederherstellen sowie beim Kursimport wird die Einstellung übernommen. Bestehende Sperren werden dabei nie mitkopiert.';
-$string['pluginname'] = 'Zugriffsregel Nachrichtensperre';
-$string['privacy:metadata'] = 'Das Plugin speichert nur Testeinstellungen. Nachrichtensperren sind Rollenzuweisungen und werden vom Rollensystem erfasst.';
-$string['releasefailed'] = 'Aufheben der Nachrichtensperren fehlgeschlagen: {$a}';
-$string['roledescription'] = 'Wird von der Nachrichtensperre für Tests automatisch zugewiesen, solange eine Prüfung läuft. Nicht manuell zuweisen oder bearbeiten.';
-$string['rolename'] = 'Nachrichtensperre für Tests';
-$string['studentinfo'] = 'Ab dem Start Ihres Versuchs können Sie keine Moodle-Nachrichten senden. Die Sperre bleibt nach Ihrer Abgabe bestehen, bis die Prüfung für alle beendet ist.';
-$string['taskreleaselocks'] = 'Nachrichtensperren für Tests aufheben';
-$string['taskreleaselocksdone'] = 'Nachrichtensperren von {$a} Test(s) aufgehoben.';
-$string['taskreleaselocksfailed'] = 'Aufheben der Nachrichtensperren für einzelne Tests fehlgeschlagen, neuer Versuch beim nächsten Lauf: {$a}';
+$string['pluginname'] = 'Zugriffsregel Mitteilungssperre';
+$string['privacy:metadata'] = 'Das Plugin speichert nur Testeinstellungen. Mitteilungssperren sind Rollenzuweisungen und werden vom Rollensystem erfasst.';
+$string['releasefailed'] = 'Aufheben der Mitteilungssperren fehlgeschlagen: {$a}';
+$string['roledescription'] = 'Wird von der Mitteilungssperre für Tests automatisch zugewiesen, solange eine Prüfung läuft. Nicht manuell zuweisen oder bearbeiten.';
+$string['rolename'] = 'Mitteilungssperre für Tests';
+$string['sendlocked'] = 'Der Mitteilungsversand ist vorübergehend eingeschränkt. Sie können keine Moodle-Mitteilungen senden, solange die Mitteilungssperre für Ihre Prüfung aktiv ist.';
+$string['studentinfo'] = 'Ab dem Start Ihres Versuchs können Sie keine Moodle-Mitteilungen senden. Die Sperre bleibt nach Ihrer Abgabe bestehen, bis die Prüfung für alle beendet ist.';
+$string['taskreleaselocks'] = 'Mitteilungssperren für Tests aufheben';
+$string['taskreleaselocksdone'] = 'Mitteilungssperren von {$a} Test(s) aufgehoben.';
+$string['taskreleaselocksfailed'] = 'Aufheben der Mitteilungssperren für einzelne Tests fehlgeschlagen, neuer Versuch beim nächsten Lauf: {$a}';

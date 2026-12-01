@@ -4,6 +4,22 @@ All notable changes to this plugin are documented in this file. Versions follow
 [Semantic Versioning](https://semver.org/). The Moodle version number (`$plugin->version`) is
 given in brackets.
 
+## [1.0.4] (2026113000)
+
+### Added
+
+- Locked students get a readable, translatable message when they try to send a Moodle message
+  ("Messaging is temporarily restricted. …") instead of a technical error. This applies to the
+  message drawer and to the Moodle app.
+- Locked students see a short notice once per lock and session, and on the messaging page, that
+  they cannot send Moodle messages until the lock ends. It is not shown while they answer the quiz.
+
+### Changed
+
+- No change to the lock itself, the lock periods, settings or database. Teachers, administrators
+  and students who are not locked see no difference.
+- Two new language strings (`locknotice`, `sendlocked`); translations follow through AMOS.
+
 ## [1.0.3] - 2026-11-22 (2026112200)
 
 First version published in the

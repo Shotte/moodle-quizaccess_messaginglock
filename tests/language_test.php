@@ -159,7 +159,8 @@ final class language_test extends \advanced_testcase {
             $this->setUser($this->getDataGenerator()->create_user(['lang' => $lang]));
             $this->assertSame($lang, current_language());
             $tr = $this->strings($lang);
-            foreach (['messaginglockenabled', 'messaginglockenabled_help', 'studentinfo', 'lockfailed'] as $key) {
+            $keys = ['messaginglockenabled', 'messaginglockenabled_help', 'studentinfo', 'lockfailed', 'locknotice', 'sendlocked'];
+            foreach ($keys as $key) {
                 $this->assertSame($tr[$key], get_string($key, self::COMPONENT), "$lang/$key");
             }
             $expected = str_replace('{$a}', '3', $tr['taskreleaselocksdone']);

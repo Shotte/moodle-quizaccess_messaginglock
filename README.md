@@ -12,11 +12,13 @@ their quiz attempt. The lock is enforced on the server, so it also applies in a 
 tab, in the Moodle app and through web services. It stays in place after an early submission
 and is lifted automatically once the exam time has ended for everyone who started.
 
-Current release: **1.0.3 (stable)**.
+Only sending is locked: students can still read and receive Moodle messages during the exam.
+
+Current release: **1.0.4 (stable)**.
 
 Status: **published** in the
-[Moodle Marketplace](https://marketplace.moodle.com/plugins/quizaccess_messaginglock). Version 1.0.3
-passed the Moodle Marketplace review.
+[Moodle Marketplace](https://marketplace.moodle.com/plugins/quizaccess_messaginglock) since
+version 1.0.3, which passed the Moodle Marketplace review.
 
 ## Features
 
@@ -27,6 +29,13 @@ passed the Moodle Marketplace review.
   the grace period. Changes made during the exam take effect within about one minute.
 - Locks are lifted automatically by a scheduled task that runs every minute.
 - Fail-closed: if a lock cannot be set, the student cannot start the attempt.
+- Readable refusal (since 1.0.4): when a locked student tries to send a message in the message
+  drawer or the Moodle app, they see "Messaging is temporarily restricted. …" instead of a
+  technical error.
+- Notice (since 1.0.4): a locked student sees a standard Moodle notification once per lock and
+  session, and every time on the messaging page. It is not shown while they answer the quiz.
+- Both are information only and apply only to students locked by this plugin. Teachers,
+  administrators and students who are not locked see no difference.
 - The setting is kept when a quiz is duplicated, backed up and restored, or imported.
   Locks themselves are never copied.
 - English strings ship with the plugin; translations are provided through Moodle language packs

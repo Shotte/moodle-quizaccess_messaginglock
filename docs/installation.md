@@ -14,8 +14,8 @@
    an upgrade; the timing only avoids surprises.
 2. Back up the database and the Moodle code directory.
 3. Verify the checksum of the release ZIP against the `.sha256` file published with the release:
-   - Linux/macOS: `sha256sum -c moodle-quizaccess_messaginglock-1.0.3.zip.sha256`
-   - Windows PowerShell: `Get-FileHash moodle-quizaccess_messaginglock-1.0.3.zip -Algorithm SHA256`
+   - Linux/macOS: `sha256sum -c moodle-quizaccess_messaginglock-1.0.4.zip.sha256`
+   - Windows PowerShell: `Get-FileHash moodle-quizaccess_messaginglock-1.0.4.zip -Algorithm SHA256`
 
 ## Install from the Moodle Marketplace
 
@@ -26,11 +26,11 @@ the same release ZIP for download. The steps below use that ZIP.
 ## Install through the web interface
 
 1. Go to *Site administration > Plugins > Install plugins*.
-2. Upload `moodle-quizaccess_messaginglock-1.0.3.zip`. If Moodle asks for the plugin type,
+2. Upload `moodle-quizaccess_messaginglock-1.0.4.zip`. If Moodle asks for the plugin type,
    choose *Quiz access rule* (`quizaccess`).
 3. Confirm the plugin check and run the database upgrade.
 4. Check *Site administration > Plugins > Plugins overview*: `quizaccess_messaginglock` is
-   listed with version `2026112200`.
+   listed with version `2026113000`.
 
 On a fresh installation Moodle creates the table `quizaccess_messaginglock` and the role
 "Quiz messaging lock". Do not assign or edit this role manually; the plugin manages it.
@@ -47,9 +47,15 @@ Use this if plugin installation through the web interface is disabled on your si
 
 ## Upgrade from an earlier version
 
-Upgrading from 1.0.2, 1.0.1, 1.0.0 or from the pre-releases 0.1.0, 0.2.0 or 0.3.0 uses the same steps
-as above. The upgrade changes no data and no database tables. Quiz settings and running locks are
-kept.
+Upgrading from 1.0.3, 1.0.2, 1.0.1, 1.0.0 or from the pre-releases 0.1.0, 0.2.0 or 0.3.0 uses the
+same steps as above. The upgrade changes no data and no database tables. Quiz settings and running
+locks are kept.
+
+### Upgrade from 1.0.3
+
+1.0.4 adds the readable refusal and the notice for locked students and two language strings for
+them. Until the Moodle language pack contains their translation, these two texts appear in
+English on sites using another language.
 
 ### Upgrade from 1.0.1
 

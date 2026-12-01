@@ -27,6 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['fallbackduration'] = 'Lock period without time limit';
 $string['fallbackduration_desc'] = 'Lock period of an attempt in a quiz without a time limit, counted from the start of the attempt. An earlier close date shortens it. While the attempt is still open, the lock remains until the close date.';
 $string['lockfailed'] = 'Moodle messaging could not be locked for your attempt, so you cannot work on the quiz at the moment. Please contact your teacher.';
+$string['locknotice'] = 'Messaging is restricted during your exam. You cannot send Moodle messages until the messaging lock ends.';
 $string['messaginglockenabled'] = 'Lock Moodle messaging during the exam';
 $string['messaginglockenabled_help'] = 'If enabled, students cannot send Moodle messages during the exam time. The lock stays in place after an early submission and is lifted automatically once the exam time has ended for everyone. Other Moodle features are not affected.
 
@@ -42,6 +43,7 @@ $string['privacy:metadata'] = 'The plugin stores quiz settings only. Messaging l
 $string['releasefailed'] = 'Releasing messaging locks failed: {$a}';
 $string['roledescription'] = 'Assigned automatically by the quiz messaging lock while an exam is running. Do not assign or edit manually.';
 $string['rolename'] = 'Quiz messaging lock';
+$string['sendlocked'] = 'Messaging is temporarily restricted. You cannot send Moodle messages while your exam messaging lock is active.';
 $string['studentinfo'] = 'From the start of your attempt you cannot send Moodle messages. This continues after you submit, until the exam has ended for everyone.';
 $string['taskreleaselocks'] = 'Release quiz messaging locks';
 $string['taskreleaselocksdone'] = 'Released messaging locks of {$a} quiz(zes).';
