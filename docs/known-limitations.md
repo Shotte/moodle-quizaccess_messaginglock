@@ -48,10 +48,16 @@ still writing.
   messaging page. It does not appear inside the message drawer itself, because the drawer has no
   documented extension point.
 - A page that was already open when the lock began shows the notice only after it is reloaded.
-- The Moodle app shows the readable message when sending is refused. It does not show the notice,
-  which exists on web pages only.
-- In some views the message drawer still shows the input field (for example the personal space
-  with yourself). Sending is refused there too, now with the readable message.
+- In Moodle 5.1–5.3 the message drawer checks the send permission when a conversation is opened.
+  For a locked student it shows Moodle's own text ("Cannot send messages") and disables the input
+  field; the plugin cannot change this text. Moodle 5.0 does the same in private conversations
+  ("You are unable to message this user").
+- The readable message appears only where a send request still reaches the server: in the personal
+  space with yourself, in a drawer loaded before the lock began, and in group conversations on
+  Moodle 5.0. In every case nothing is sent.
+- Token web services such as the Moodle app receive the readable message as the error text. How
+  the app displays it has not been verified. The app does not show the notice, which exists on web
+  pages only.
 
 ## Timing
 

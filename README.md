@@ -26,12 +26,16 @@ version 1.0.3, which passed the Moodle Marketplace review.
 - Server-side enforcement through Moodle's own capability system
   (`moodle/site:sendmessage`). Hiding the messaging UI is not used as a security measure.
 - The lock period follows the quiz timing, including user and group overrides, extensions and
-  the grace period. Changes made during the exam take effect within about one minute.
+  the grace period. These values are read live: a change made during the exam moves the end of
+  the lock period at once, and the lock is lifted at the first run of the scheduled task after
+  the new end.
 - Locks are lifted automatically by a scheduled task that runs every minute.
 - Fail-closed: if a lock cannot be set, the student cannot start the attempt.
-- Readable refusal (since 1.0.4): when a locked student tries to send a message in the message
-  drawer or the Moodle app, they see "Messaging is temporarily restricted. …" instead of a
-  technical error.
+- Readable refusal (since 1.0.4): in most conversations Moodle itself disables the message field
+  for a locked student ("Cannot send messages"). Where a send request still reaches the server,
+  for example in the personal space or in a message drawer loaded before the lock began, the
+  student sees "Messaging is temporarily restricted. …" instead of a technical error. Web service
+  clients such as the Moodle app receive the same message as the error text.
 - Notice (since 1.0.4): a locked student sees a standard Moodle notification once per lock and
   session, and every time on the messaging page. It is not shown while they answer the quiz.
 - Both are information only and apply only to students locked by this plugin. Teachers,

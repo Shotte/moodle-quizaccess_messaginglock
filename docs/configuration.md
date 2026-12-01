@@ -29,8 +29,9 @@ send Moodle messages from the start of their attempt.
 - After the lock has ended, students reload the page; messages that were refused during the lock
   are not sent later.
 - If the teacher disables the setting or deletes the quiz, the locks are lifted immediately.
-- Changes to the time limit, overrides or close date made during the exam are read live and take
-  effect within about one minute.
+- Changes to the time limit, overrides or close date made during the exam are read live and move
+  the end of the lock period at once. The lock is lifted at the first run of the scheduled task
+  after the new end.
 
 ## Admin setting: lock period without time limit
 

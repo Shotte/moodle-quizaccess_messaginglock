@@ -4,6 +4,15 @@ All notable changes to this plugin are documented in this file. Versions follow
 [Semantic Versioning](https://semver.org/). The Moodle version number (`$plugin->version`) is
 given in brackets.
 
+## [Unreleased]
+
+### Documentation
+
+- Clarified the readable refusal added in 1.0.4: in most conversations Moodle itself disables the
+  message field for a locked student ("Cannot send messages"); the readable message appears where
+  a send request still reaches the server. Display in the Moodle app has not been verified. The
+  1.0.4 entry below is kept as published.
+
 ## [1.0.4] (2026113000)
 
 ### Added
